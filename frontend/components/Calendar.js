@@ -13,9 +13,9 @@ const Calendar = () => {
     const fetchBookings = async () => {
       try {
         const dateStr = selectedDate.format('YYYY-MM-DD');
-        const response = await fetch(`/api/reservations?date=${dateStr}`);
+        const response = await fetch(`http://localhost:5050/api/reservations?date=${dateStr}`);
         const data = await response.json();
-        setBookings(data);
+        setBookings(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error('Error fetching bookings:', error);
       }
